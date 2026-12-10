@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Tools · Build It With AI</title>
+<meta name="description" content="Free small-business tools built on camera with AI, checked and fixed on screen. No sign-up. Most run right in your browser.">
+<meta property="og:title" content="Free Tools · Build It With AI">
+<meta property="og:description" content="Free small-business tools built on camera with AI, checked and fixed on screen. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/tools/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/tools/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free tools that check their own math: 52 small-business tools, no sign-up, $0">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/tools/og.png">
+<meta name="theme-color" content="#07060d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c5cff'/%3E%3Cpath d='M18 34l10 10 18-24' stroke='%23fff' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-grade showroom for working tools: confident, playful physics, never noisy
+   IDEA an orbiting showroom floor: every tool is a lit card on a turntable in a dark room
+   PICTURE the 3D ring of tools on a glowing perspective floor, right under the headline
+   COLOUR night #07060d, ink #f5f3ff, glow follows the category of the card in front (violet, coral, gold, mint, sky, pink)
+   TYPE Geist 800 display + Geist text, Geist Mono for numbers
+   LAYOUT headline + dock across the top, the ring full-bleed beneath; phone: same order, ring tightened */
+:root{color-scheme:dark;
+  --bg:#07060d;--bg2:#0f0d1a;--card:#141127;--card2:#1b1733;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --ink:#f5f3ff;--mute:#aaa4c8;--dim:#726b94;--v:#7c5cff;--v2:#b19bff;
+  --c-cash:#8b6dff;--c-cost:#ff6b4a;--c-price:#ffc23d;--c-people:#3dd6a0;--c-cust:#4ab3ff;--c-ops:#ff5fb0;
+  --g:#8b6dff;--r:22px;
+  --f:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --m:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --spring:cubic-bezier(.34,1.45,.55,1)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip;min-height:100vh}
+a{color:inherit}
+/* the room: a glow that takes the colour of whatever card is in front, plus faint dust */
+.room{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(70vw 60vh at 50% 42%,color-mix(in srgb,var(--g) 22%,transparent),transparent 70%),
+             radial-gradient(60vw 50vh at 0% 0%,rgba(124,92,255,.16),transparent 70%),
+             radial-gradient(60vw 50vh at 100% 100%,rgba(255,95,176,.08),transparent 70%);transition:background 1s}
+.room::after{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:26px 26px;
+  mask-image:radial-gradient(80% 70% at 50% 40%,#000 20%,transparent 80%);-webkit-mask-image:radial-gradient(80% 70% at 50% 40%,#000 20%,transparent 80%)}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media(min-width:720px){.wrap{padding-left:28px;padding-right:28px}}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3)}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 8px}
+.mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.mark i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--v);box-shadow:0 8px 24px -8px var(--v)}
+.ytpill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:650;font-size:14px;padding:9px 14px;border-radius:999px;transition:transform .35s var(--spring),border-color .2s}
+.ytpill svg{color:#ff3b3b}
+.ytpill:hover{transform:translateY(-2px);border-color:rgba(255,64,64,.5)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(14px,3vw,34px) 0 0;display:grid;gap:clamp(22px,3vw,30px)}
+.sub{display:grid;gap:16px}
+@media(min-width:900px){.sub{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:48px}}
+.newpill{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;text-decoration:none;font-size:14px;font-weight:600;color:var(--mute);padding:7px 14px 7px 7px;border-radius:999px;transition:transform .35s var(--spring)}
+.newpill b{font:700 11px/1 var(--m);color:#14101f;background:var(--c-price);padding:6px 8px;border-radius:999px;letter-spacing:.04em}
+.newpill span{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.newpill:hover{transform:translateX(3px)}
+h1{margin:14px 0 0;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.05em;font-weight:800;max-width:14ch}
+h1 .ck{position:relative;white-space:nowrap}
+h1 .ck svg{position:absolute;left:-4%;bottom:-.14em;width:108%;height:.4em;overflow:visible}
+h1 .ck path{fill:none;stroke:var(--c-people);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .5s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{margin:0;font-size:clamp(16px,1.6vw,19px);color:var(--mute);max-width:46ch}
+.lede b{color:var(--ink);font-weight:600}
+.nums{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap;justify-content:flex-start}
+@media(min-width:900px){.nums{justify-content:flex-end}}
+.nums div{display:grid;gap:2px}
+.nums strong{font:800 clamp(26px,3vw,34px)/1 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums span{font-size:13px;color:var(--dim)}
+
+/* ---------- dock (search + topics + view), floats on scroll ---------- */
+.dock{position:sticky;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;margin:26px 0 0;border-radius:20px;padding:10px;display:grid;gap:10px;
+  box-shadow:0 20px 50px -30px rgba(0,0,0,.9);transition:box-shadow .3s}
+@media(min-width:900px){.dock{grid-template-columns:minmax(220px,320px) minmax(0,1fr);align-items:center}}
+.search{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:13px;padding:0 13px;height:44px;transition:border-color .2s}
+.search:focus-within{border-color:var(--g)}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--ink);font:500 16px var(--f)}
+.search input::placeholder{color:var(--dim)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid transparent;background:rgba(255,255,255,.04);color:var(--mute);font:600 14px var(--f);padding:9px 12px;border-radius:11px;cursor:pointer;transition:background .2s,color .2s,transform .35s var(--spring)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--k,#fff)}
+.chip span{font:500 12px var(--m);color:var(--dim)}
+.chip:hover{color:var(--ink);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{color:#120e1e;background:var(--k,#fff)}
+.chip[aria-pressed="true"] i{background:#120e1e}.chip[aria-pressed="true"] span{color:#120e1e;opacity:.7}
+.chip.all{--k:#f5f3ff}
+.chip:focus-visible,.vt button:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+.vt{display:inline-flex;padding:4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.vt button{appearance:none;border:0;background:none;color:var(--mute);font:650 13px var(--f);padding:8px 13px;border-radius:9px;cursor:pointer}
+.vt button[aria-pressed="true"]{background:var(--ink);color:#120e1e}
+.vrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0}
+.count{font:500 13px var(--m);color:var(--dim);margin:0}
+/* ---------- the ring ---------- */
+.orbit{position:relative;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 10px;padding:30px 0 0;overflow:hidden;isolation:isolate}
+@media(min-width:720px){.orbit{margin-left:-28px;margin-right:-28px}}
+.floor{position:absolute;left:50%;top:calc(var(--ch,360px) * .62);width:240%;height:520px;transform:translateX(-50%) perspective(700px) rotateX(74deg);transform-origin:50% 0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--g) 30%,transparent) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--g) 30%,transparent) 0 1px,transparent 1px 64px);
+  mask-image:radial-gradient(42% 60% at 50% 0%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(42% 60% at 50% 0%,#000 0%,transparent 70%);opacity:.55;transition:background 1s}
+.spot{position:absolute;left:50%;top:-10%;width:min(900px,140vw);height:120%;transform:translateX(-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 55% at 50% 45%,color-mix(in srgb,var(--g) 30%,transparent),transparent 70%);transition:background 1s}
+.stage{position:relative;height:var(--ch,360px);margin:0 auto;perspective:var(--persp,1500px);perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.stage.drag{cursor:grabbing}
+.stage:focus-visible .oc.front{outline:2px solid var(--ink);outline-offset:4px}
+.oc,.card{--k:var(--v);border-radius:var(--r);text-decoration:none;color:var(--ink);overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--k) 20%,var(--card2)) 0%,var(--card) 58%,color-mix(in srgb,var(--k) 8%,var(--card)) 100%);
+  border:1px solid color-mix(in srgb,var(--k) 36%,var(--line))}
+.oc{position:absolute;left:50%;top:0;width:var(--cw,280px);height:var(--ch,360px);margin-left:calc(var(--cw,280px)/-2);display:flex;flex-direction:column;gap:10px;padding:20px 20px 18px;
+  will-change:transform,opacity;box-shadow:0 30px 60px -34px rgba(0,0,0,.95);backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% -24%}
+.oc::before,.card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(105deg,transparent calc(30% + var(--s,0)*40%),rgba(255,255,255,.10) calc(42% + var(--s,0)*40%),transparent calc(54% + var(--s,0)*40%))}
+.oc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:#07060d;opacity:var(--shade,0)}
+.oc.front{border-color:color-mix(in srgb,var(--k) 85%,#fff);box-shadow:0 40px 90px -30px color-mix(in srgb,var(--k) 80%,transparent),0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent)}
+.big{position:absolute;right:-8px;bottom:-26px;font:800 150px/1 var(--f);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px color-mix(in srgb,var(--k) 48%,transparent);pointer-events:none;transform:translateX(var(--px,0px))}
+.tag{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--m);color:var(--k);transform:translateX(calc(var(--px,0px) * -.12))}
+.tag b{color:var(--dim);font-weight:500}
+.new{font:700 10px/1 var(--m);background:var(--c-price);color:#14101f;padding:5px 7px;border-radius:6px;letter-spacing:.06em}
+.oc h3,.card h3{margin:6px 0 0;font-size:clamp(22px,2.4vw,27px);line-height:1.04;letter-spacing:-.03em;font-weight:750;max-width:92%}
+.oc p,.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.42;max-width:94%}
+.oc h3,.oc p{transform:translateX(calc(var(--px,0px) * -.22))}
+.oc p .x,.card p .x{color:var(--ink)}
+.open{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:650;font-size:14px;color:var(--k);position:relative}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;max-width:760px;margin:22px auto 0;padding:0 16px}
+.nav{width:46px;height:46px;border-radius:14px;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .35s var(--spring),border-color .2s}
+.nav:hover{border-color:var(--g);transform:scale(1.06)}
+.nav:active{transform:scale(.94)}
+.nav:focus-visible{outline:2px solid var(--v2);outline-offset:2px}
+.scrub{position:relative;height:46px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:none}
+.scrub i{flex:1;height:12px;border-radius:3px;background:var(--k);opacity:.25;transition:opacity .25s,height .35s var(--spring)}
+.scrub i.on{opacity:1;height:32px}
+.scrub i.near{opacity:.6;height:20px}
+.odetail{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:760px;margin:16px auto 0;padding:0 16px;text-align:center}
+.pos{font:500 13px var(--m);color:var(--dim)}
+.pos b{color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.obtn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;text-decoration:none;padding:13px 18px;border-radius:14px;color:#120e1e;background:var(--g);white-space:nowrap;
+  box-shadow:0 14px 36px -16px var(--g);transition:transform .35s var(--spring),background 1s}
+.obtn:hover{transform:translateY(-2px) scale(1.02)}
+.obtn.oyt{background:rgba(255,31,31,.16);color:#fff;border:1px solid rgba(255,64,64,.5);box-shadow:none}
+.obtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hint{font-size:13px;color:var(--dim);text-align:center;margin:12px 0 0;padding:0 16px}
+
+/* ---------- grid view (same cards, standing still) ---------- */
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin:22px 0 10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;min-height:220px;padding:20px;transition:transform .45s var(--spring),box-shadow .3s,border-color .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card:hover{border-color:color-mix(in srgb,var(--k) 75%,#fff);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--k) 70%,transparent)}
+.card .big{font-size:110px;bottom:-18px}
+.card .stretch{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card .stretch:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.card .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.watch{position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;font:650 13px var(--f);color:#fff;text-decoration:none;background:rgba(255,31,31,.16);border:1px solid rgba(255,64,64,.5);padding:6px 10px;border-radius:9px}
+.watch:hover{background:#ff1f1f}
+.empty{text-align:center;color:var(--mute);padding:40px 0 30px}
+.orbit[hidden],.grid[hidden],.empty[hidden]{display:none!important}
+
+/* ---------- the show ---------- */
+.show{position:relative;margin:56px 0 0;border-radius:28px;padding:clamp(22px,4vw,44px);display:grid;gap:28px;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,rgba(255,31,31,.20),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid rgba(255,80,80,.22)}
+@media(min-width:900px){.show{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center}}
+.show h2{margin:0;font-size:clamp(32px,4.6vw,56px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.show p{margin:14px 0 0;color:var(--mute);max-width:46ch;font-size:17px}
+.show .acts{justify-content:flex-start;margin-top:22px}
+.ytbtn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;padding:14px 20px;border-radius:14px;transition:transform .35s var(--spring)}
+.ytbtn.red{background:#ff1f1f;color:#fff;box-shadow:0 16px 40px -16px rgba(255,31,31,.9)}
+.ytbtn.ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.ytbtn:hover{transform:translateY(-2px) scale(1.02)}
+.ytbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.fan{position:relative;height:300px;perspective:1000px}
+.ep{position:absolute;left:50%;top:50%;width:min(260px,64vw);aspect-ratio:16/10;margin:calc(min(260px,64vw)*-.3125) 0 0 calc(min(260px,64vw)/-2);border-radius:18px;text-decoration:none;padding:16px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--k) 30%,#1b1733),#120f22);border:1px solid color-mix(in srgb,var(--k) 45%,transparent);box-shadow:0 30px 60px -30px rgba(0,0,0,.9);
+  transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform .6s var(--spring)}
+.ep .n{font:800 46px/1 var(--f);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--k) 70%,#fff)}
+.ep .t{font-weight:700;font-size:16px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ep .t i{flex:none;width:34px;height:34px;border-radius:50%;background:#ff1f1f;display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px -6px rgba(255,31,31,.9)}
+.ep:nth-child(1){--x:-34%;--y:8%;--r:-9deg;z-index:1}.ep:nth-child(2){--x:0%;--y:-4%;--r:1deg;z-index:3}.ep:nth-child(3){--x:34%;--y:10%;--r:9deg;z-index:2}
+.fan:hover .ep:nth-child(1){--x:-52%;--r:-13deg}.fan:hover .ep:nth-child(3){--x:52%;--r:13deg}
+.ep:hover{transform:translate(var(--x),calc(var(--y) - 6%)) rotate(0deg) scale(1.04);z-index:4}
+@media(max-width:520px){.fan{height:240px}}
+
+/* ---------- how it works: one route through three stops ---------- */
+.how{position:relative;margin:56px 0 0;display:grid;gap:14px}
+@media(min-width:820px){.how{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.how h2{grid-column:1/-1;margin:0 0 6px;font-size:clamp(26px,3vw,36px);letter-spacing:-.04em;font-weight:800}
+.stop{position:relative;border-radius:var(--r);padding:20px;display:grid;gap:8px;align-content:start;transition:transform .45s var(--spring);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.stop .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 22%,transparent);color:var(--k);border:1px solid color-mix(in srgb,var(--k) 40%,transparent)}
+.stop h3{margin:6px 0 0;font-size:20px;letter-spacing:-.02em}
+.stop p{margin:0;color:var(--mute);font-size:15px}
+@media(min-width:820px){.stop:not(:last-child)::after{content:"";position:absolute;right:-14px;top:42px;width:14px;height:2px;background:linear-gradient(90deg,var(--line2),transparent)}}
+
+/* ---------- footer ---------- */
+footer{margin:56px 0 0;padding:28px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:grid;gap:14px}
+@media(min-width:900px){footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+footer h2{margin:0 0 12px;font-size:22px;letter-spacing:-.03em;color:var(--ink)}
+footer p{margin:0 0 8px;max-width:62ch}
+footer b{color:var(--mute)}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--mute);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:10px 14px;border-radius:12px;font:600 14px var(--f);transition:transform .35s var(--spring),color .2s,border-color .2s}
+.soc a:hover{color:#fff;border-color:var(--line2);transform:translateY(-2px)}
+.soc a.main{color:#fff;background:#ff1f1f;border-color:#ff1f1f}
+.soc a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .ck path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top">
+    <a class="mark" href="#"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-11"/></svg></i>Build It With AI</a>
+    <a class="ytpill glass" href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Watch the show</a>
+  </div>
+
+  <header class="hero">
+    <div class="h1box">
+      <a class="newpill glass" id="newpill" href="#"></a>
+      <h1>Free tools that check their own <span class="ck">math.<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 20 L60 36 L150 6 Q230 -6 296 10"/></svg></span></h1>
+    </div>
+    <div class="sub">
+      <p class="lede">Every tool here was built on camera with AI. When the first draft gets something wrong, <b>you watch it get caught</b> and fixed. Free, no sign-up, and your files stay on your computer.</p>
+      <div class="nums"><div><strong id="nTools">0</strong><span>free tools</span></div><div><strong>$0</strong><span>to use, forever</span></div><div><strong>0</strong><span>sign-ups</span></div></div>
+    </div>
+  </header>
+
+  <div class="dock glass" id="dock">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="color:var(--dim)"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search refunds, payroll, fuel…" autocomplete="off" aria-label="Search the tools"></label>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by topic"></div>
+  </div>
+  <div class="vrow"><div class="count" id="count"></div><div class="vt" role="group" aria-label="How to show the tools"><button type="button" id="vOrbit" aria-pressed="true">Orbit</button><button type="button" id="vGrid" aria-pressed="false">Grid</button></div></div>
+
+  <section class="orbit" id="orbit" aria-roledescription="carousel" aria-label="Tools, newest first">
+    <div class="spot" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+    <div class="stage" id="stage" tabindex="0" aria-label="Tools carousel. Use the left and right arrow keys to turn it, Enter to open the tool in front."></div>
+    <div class="ctrl"><button type="button" class="nav glass" id="oPrev" aria-label="Previous tool"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="scrub" id="scrub" aria-hidden="true"></div><button type="button" class="nav glass" id="oNext" aria-label="Next tool"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="odetail"><div class="pos" id="oPos" aria-live="polite"></div><div class="acts" id="oActs"></div></div>
+    <p class="hint">Drag, swipe or scroll sideways to spin it. Tap a side card to bring it forward.</p>
+  </section>
+  <div class="grid" id="grid" hidden></div>
+  <div class="empty" id="empty" hidden>Nothing matches that yet. Try another word, or tap <b>All</b>.</div>
+
+  <section class="show" aria-label="Watch the builds on YouTube">
+    <div>
+      <h2>Watch the AI get caught.</h2>
+      <p>Every tool here has its own episode: the prompts, the confident first drafts, and what it takes to make the numbers right.</p>
+      <div class="acts">
+        <a class="ytbtn red" href="https://www.youtube.com/@jonathangatz?sub_confirmation=1" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Subscribe on YouTube</a>
+        <a class="ytbtn ghost" href="https://www.youtube.com/@jonathangatz/videos" target="_blank" rel="noopener">All episodes →</a>
+      </div>
+    </div>
+    <div class="fan" id="fan"></div>
+  </section>
+
+  <section class="how" aria-label="How the tools work">
+    <h2>Three steps, no account.</h2>
+    <div class="stop glass" style="--k:var(--c-cust)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 10a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-1.5-2.6a1.8 1.8 0 0 1 3-2L9 14"/></svg></div><h3>Tap a tool</h3><p>Each page opens with a sample business already loaded, so you can see what it does before you touch your own numbers.</p></div>
+    <div class="stop glass" style="--k:var(--c-price)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Use your own exports</h3><p>Most tools read files you already have: a sales export, a bank statement, a timesheet. They run right in your browser.</p></div>
+    <div class="stop glass" style="--k:var(--c-people)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-11"/></svg></div><h3>Ask the right question</h3><p>A flag is a question, not a verdict. Every tool shows its arithmetic and refuses rows it can't read, out loud.</p></div>
+  </section>
+
+  <footer>
+    <div><h2>Follow along</h2><div class="soc"><a class="main" href="https://www.youtube.com/@jonathangatz" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a><a href="https://www.instagram.com/jonathangatz/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a><a href="https://www.tiktok.com/@jonathangatz" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a><a href="https://www.facebook.com/jonathangatz00/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://x.com/Jonathangatz1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</a><a href="https://www.linkedin.com/in/jonathan-gatz/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div></div>
+    <div>
+      <p><b>Watch every build</b> on YouTube: <b>Build It With AI</b>. Each episode shows the prompts, the drafts and the fixes.</p>
+      <p>The sample businesses in every tool are made up. A few tools live in Google Sheets instead of the browser; their pages explain how to start. Nothing here is legal, tax or accounting advice.</p>
+      <p>This page has no ads, no cookies and no tracking.</p>
+    </div>
+  </footer>
+</div>
+<script>
+{
+const CATS = {
+  cash:   {name:"Cash & books",  c:"var(--c-cash)"},
+  cost:   {name:"Costs & fees",  c:"var(--c-cost)"},
+  price:  {name:"Pricing",       c:"var(--c-price)"},
+  people: {name:"People & pay",  c:"var(--c-people)"},
+  cust:   {name:"Customers",     c:"var(--c-cust)"},
+  ops:    {name:"Stock & ops",   c:"var(--c-ops)"}
+};
+// Newest first. Add one line per new episode at the top: [ep, name, slug, cat, hook, search words, optional YouTube video URL]
+const TOOLS = [
+ [52,"The Discount Doorman","discount-doorman","price","Every discount checked at the door. <span class=x>The retired promo was still ringing.</span>","discount comp promo code policy register restaurant bar server happy hour employee meal manager comp guest list doorman velvet rope"],
+ [51,"The Zombie Ad Finder","zombie-ad-finder","cust","The ad ended in March. <span class=x>The spending didn't.</span>","google ads campaigns media plan budget wasted spend zombie ended over cap no lead conversions ppc microsoft ads garage door","https://www.youtube.com/watch?v=5ytblRX5wos"],
+ [50,"The Ghost Paycheck Finder","ghost-paycheck-finder","people","He left in April. <span class=x>His paycheck didn't.</span>","payroll ghost employee roster register paid after termination before hire rate overtime double paid deposit account janitorial cleaning","https://www.youtube.com/watch?v=l7wFkgFVx7U"],
+ [49,"The Late Fee Finder","late-fee-finder","cost","Paid the dairy early. <span class=x>Lost the 2% anyway.</span>","late fees accounts payable bills vendor payments early payment discount 2/10 net 30 terms paid twice finance charges overdue","https://www.youtube.com/watch?v=29Zt5qw5HDU"],
+ [48,"The Expense Checkpoint","expense-checkpoint","cost","The same dinner got paid twice. <span class=x>Card and cash.</span>","expense reports reimbursement company card statement payouts duplicate receipts travel meals lodging policy caps owed","https://www.youtube.com/watch?v=3UoCd1vlby8"],
+ [47,"The Dues Detector","dues-detector","cash","His card died in July. <span class=x>He kept training.</span>","gym studio membership dues billing failed payments check-ins door log cancelled frozen comp members","https://www.youtube.com/watch?v=lwvUjEAZGpc"],
+ [46,"The Appointment Auditor","appointment-auditor","cash","A finished $245 balayage <span class=x>never got rung up.</span>","salon spa appointments booking register unpaid visits no-show late cancel fees deposits walk-ins front desk","https://www.youtube.com/watch?v=_5DgFUXO8lw"],
+ [45,"The Sales Tax Teller","sales-tax-teller","cash","The rate went up July 1. <span class=x>Nobody told the register.</span>","sales tax rate change register pos tax collected filing exempt refunds retail shop","https://www.youtube.com/watch?v=nhvsW6FUbGc"],
+ [44,"The Warranty Window","warranty-window","cost","A dryer broke 9 months into a 2-year warranty. <span class=x>Nobody filed.</span>","warranty repairs equipment claims laundromat machines maintenance repair log manufacturer","https://www.youtube.com/watch?v=lwLl2xYwIus"],
+ [43,"The Retainer Burn Tracker","retainer-burn-tracker","cash","Their favorite client got 42 hours <span class=x>nobody paid for</span>: $4,047.","retainer hours billable agency studio worklog timesheet overage unbilled clients","https://www.youtube.com/watch?v=Y0gGOvcxS4E"],
+ [42,"The Subscription Auditor","subscription-auditor","cost","A design suite raised its price twice. <span class=x>Nobody clicked agree.</span>","subscription saas recurring charges price increase duplicate charges card statement software","https://www.youtube.com/watch?v=QDOw0f1X870"],
+ [41,"The Shrinkage Counter","shrinkage-counter","ops","12 drill kits should be on the shelf. <span class=x>6 were.</span>","shrinkage inventory count shoplifting theft hardware stock","https://www.youtube.com/watch?v=QCMmDW1IOFs"],
+ [40,"The Rent Roll Auditor","rent-roll-auditor","cash","Paid on the 2nd every month, <span class=x>until she didn't</span>: $4,950 behind.","rent landlord tenants rent roll property late payments","https://www.youtube.com/watch?v=7CYiUWcyyFM"],
+ [39,"The Refund Referee","refund-referee","cash","$214.50 went out in cash against an order that <span class=x>never existed</span>.","refunds returns fraud register orphan","https://www.youtube.com/watch?v=1pep_-YRVHY"],
+ [38,"The Job Profit Tracker","job-profit-tracker","cash","A <span class=x>$38,400</span> kitchen remodel that quietly lost $2,280.","job costing contractor labor profit","https://www.youtube.com/watch?v=27bGY1n3cJc"],
+ [37,"The Payout Matcher","payout-matcher","cash","The processor says it paid <span class=x>$6,131.39</span>. The bank never saw it.","stripe square deposits bank reconciliation","https://www.youtube.com/watch?v=899rFGiST3M"],
+ [36,"The Fuel Card Auditor","fuel-card-auditor","cost","<span class=x>31.8 gallons</span> went into a 24-gallon tank.","fleet gas fuel card trucks","https://www.youtube.com/watch?v=ff8YgwxhmCc"],
+ [35,"The Gift Card Ledger","gift-card-ledger","cash","A 14-month-old gift card the shop still owes <span class=x>$70</span> on.","gift cards liability balance","https://www.youtube.com/watch?v=K4RMCyWSNbo"],
+ [34,"The Slow Hour Finder","slow-hour-finder","people","Tuesday, 3 pm: four people on the clock, <span class=x>$28.14</span> in the till.","labor scheduling cafe staffing hours","https://www.youtube.com/watch?v=OmIewLdRh1w"],
+ [33,"The Dead Stock Counter","dead-stock-counter","ops","140 solar lights on the shelf. <span class=x>Last one sold July 8.</span>","inventory dead stock slow movers","https://www.youtube.com/watch?v=Cba6qZwIDsM"],
+ [32,"The Lapse Catcher","lapse-catcher","ops","A driver's medical card expired. <span class=x>The roster still looked fine.</span>","expiry licenses certifications renewals compliance","https://www.youtube.com/watch?v=qSORzHRjKeI"],
+ [31,"The Swipe Fee Auditor","swipe-fee-auditor","cost","Promised 2.6% per swipe. <span class=x>Paid 3.10%.</span>","credit card processing fees merchant","https://www.youtube.com/watch?v=_xVn0jV2bLc"],
+ [30,"The Mileage Rate Checker","mileage-rate-checker","people","The IRS rate changed mid-year. <span class=x>Who got paid the wrong one?</span>","mileage reimbursement irs expenses","https://www.youtube.com/watch?v=AfAy82uWkE4"],
+ [29,"The Commission Recount","commission-recount","people","A rep who sold exactly $40,000 was <span class=x>overpaid $800</span>.","sales commission tiers reps payroll","https://www.youtube.com/watch?v=JnHJ55efles"],
+ [28,"The Phantom Weight Finder","phantom-weight-finder","cost","A 4.08 lb box billed as <span class=x>16 lb</span>.","shipping dimensional weight usps boxes","https://www.youtube.com/watch?v=t_voveXUL5Q"],
+ [27,"The Plate Cost Counter","plate-cost-counter","price","The first draft priced a spoon of mayo at <span class=x>$14.90</span>.","restaurant food cost recipes menu","https://www.youtube.com/watch?v=wL2iIMyIdYM"],
+ [26,"The Maintenance Minder","maintenance-minder","ops","A pickup <span class=x>4,100 miles past</span> its oil change, and nothing was red.","fleet vehicles equipment service","https://www.youtube.com/watch?v=byf6f2icUGo"],
+ [25,"The 1099 Radar","1099-radar","cash","The 1099 line moved from $600 to <span class=x>$2,000</span>.","1099 contractors irs taxes vendors","https://www.youtube.com/watch?v=ZB3vuEMUuC4"],
+ [24,"The Tip Splitter","tip-splitter","people","$180.38 of servers' tips went to <span class=x>the manager</span>.","tips tip pool restaurant servers","https://www.youtube.com/watch?v=G7SpFvELLO8"],
+ [23,"The Supplier Bill Checker","supplier-bill-checker","cost","The same <span class=x>$612.75</span> invoice, sent twice under a new number.","invoices duplicate bills vendors accounts payable","https://www.youtube.com/watch?v=myb9k_LX1Rk"],
+ [22,"The Client Promise Tracker","client-promise-tracker","cust","\"You said Tuesday.\" <span class=x>He was right.</span>","clients promises deadlines follow up","https://www.youtube.com/watch?v=hBdsp9-rOTo"],
+ [21,"The PTO Tracker","pto-tracker","people","Claimed 19 vacation days. <span class=x>The ledger proves 6.</span>","pto vacation leave hr payroll","https://www.youtube.com/watch?v=n7Qq3VwUpLg"],
+ [20,"The Bookkeeping Tracker","bookkeeping-tracker","cash","The first draft filed <span class=x>a gas station</span> as a paying customer.","bookkeeping bank categories expenses","https://www.youtube.com/watch?v=y0HtpguoEyc"],
+ [19,"The Invoice Chaser","invoice-chaser","cash","The first build <span class=x>erased a $6,480 debt</span>.","invoices unpaid receivables collections","https://www.youtube.com/watch?v=2GBF7Wfebiw"],
+ [18,"The Proposal Generator","proposal-generator","cust","It promised a 5-year warranty. <span class=x>You offer 2.</span>","proposals quotes bids clients","https://www.youtube.com/watch?v=3Uj-BFnv5Aw"],
+ [17,"The Mail Merge Machine","mail-merge-machine","cust","22 letters that began <span class=x>\"Dear {{First Name}},\"</span>","mail merge letters customers google sheets","https://www.youtube.com/watch?v=TPGa-DGEyXA"],
+ [16,"The Quote Re-Pricer","quote-repricer","price","It raised the price on a permit that <span class=x>hadn't changed</span>.","quotes repricing materials costs","https://www.youtube.com/watch?v=Zr-s5cvauZQ"],
+ [15,"The Staff Scheduler","staff-scheduler","people","\"Nobody near overtime.\" Avery was headed for <span class=x>48.25 hours</span>.","schedule shifts overtime staff","https://www.youtube.com/watch?v=aKakpxh0yIM"],
+ [14,"The Follow-Up Machine","follow-up-machine","cust","A <span class=x>$14,350</span> quote, silent for 34 days.","follow up quotes sales leads","https://www.youtube.com/watch?v=zs625Woom58"],
+ [13,"The Receipt Eater","receipt-eater","cash","It logged the <span class=x>$5,000 credit limit</span> as an expense.","receipts expenses scanning bookkeeping","https://www.youtube.com/watch?v=FGjr4ccsDMY"],
+ [12,"The Weekly Owner Report","weekly-owner-report","cash","\"Sales down 73%.\" <span class=x>They were up 5%.</span>","weekly report sales owner dashboard","https://www.youtube.com/watch?v=0pStLi0UbCg"],
+ [11,"The Reorder Alarm","reorder-alarm","ops","\"38 days of heaters left.\" <span class=x>There were 12.</span>","reorder inventory stock purchasing","https://www.youtube.com/watch?v=CFN9V_z8YBs"],
+ [10,"The No-Show Shield","no-show-shield","cust","What empty chairs <span class=x>really</span> cost a booking business.","no shows appointments bookings salon","https://www.youtube.com/watch?v=9VBNzL3UzNQ"],
+ [9,"The Estimate-to-Invoice Pipeline","estimate-to-invoice-pipeline","cash","Five jobs nobody invoiced. <span class=x>There were seven.</span>","estimates invoices jobs billing","https://www.youtube.com/watch?v=W7m_nX6bTBA"],
+ [8,"The Customer Win-Back Machine","customer-winback-machine","cust","Which customers <span class=x>quietly stopped coming back</span>.","customers retention lapsed win back","https://www.youtube.com/watch?v=DpUlnxyR7vw"],
+ [7,"The Margin Leak Finder","margin-leak-finder","price","Which products still make money <span class=x>after every cost</span>.","margins products profit pricing","https://www.youtube.com/watch?v=CkKpnhD_Zsk"],
+ [6,"The Supplier Cost-Increase Tracker","supplier-cost-tracker","cost","Same price, <span class=x>fewer sheets in the box</span>.","suppliers price increases shrinkflation costs","https://www.youtube.com/watch?v=dQbRaUfVA4Q"],
+ [5,"The Payroll Hours Reconciler","payroll-hours-reconciler","people","Two shifts with <span class=x>no end time</span>, and payroll totaled them anyway.","payroll timesheets hours shifts","https://www.youtube.com/watch?v=BlqFbs9nZqs"],
+ [4,"The Price-Increase Calculator","price-increase-calculator","price","How many customers can you lose <span class=x>before a raise backfires</span>?","price increase raise prices members","https://www.youtube.com/watch?v=7l_IRo3ip-U"],
+ [3,"The Cash-Flow Forecaster","cash-flow-forecaster","cash","Profitable, and <span class=x>$1,870 below zero</span> one Friday in October.","cash flow forecast 13 week bank","https://www.youtube.com/watch?v=4lZIRrPH4y4"],
+ [2,"Voice Leveler","voice-leveler","ops","Clean up a voiceover in your browser, <span class=x>no length cap</span>.","audio voice podcast creator","https://www.youtube.com/watch?v=rp6bd02EbZs"],
+ [1,"Who Has The Kangaroo","who-has-the-kangaroo","ops","Who has which animal, van and speaker, <span class=x>right now</span>.","sign out equipment tracking checkout","https://www.youtube.com/watch?v=gWF-Xm6OSXo"],
+];
+const BASE = "https://jonathangeorgegatz.github.io/";
+const arrow = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ytIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
+
+const strip = s => s.replace(/<[^>]+>/g,"");
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// newest tool pill above the headline
+const [fe,fn,fs] = TOOLS[0];
+$("newpill").href = BASE + fs + "/";
+$("newpill").innerHTML = `<b>NEW · EP${fe}</b><span>${fn}</span>`;
+
+// the show: the three newest episodes fanned out like cards on a table
+const latest = TOOLS.filter(t => t[6]).slice(0,3);
+$("fan").innerHTML = (latest.length === 3 ? [latest[1], latest[0], latest[2]] : latest).map(t => `<a class="ep" href="${t[6]}" target="_blank" rel="noopener" style="--k:${CATS[t[3]].c}" aria-label="Watch episode ${t[0]}: ${t[1]}">
+  <span class="n">${pad(t[0])}</span><span class="t">${t[1]}<i>${ytIcon}</i></span></a>`).join("");
+// ---------- orbit: the tools as a 3D ring with real physics ----------
+// The ring has mass (momentum + friction, then a soft spring that overshoots a touch before it settles).
+// Every card hangs from the ring on its own spring: it leans into the spin, swings back when the ring stops,
+// sways with page scrolling, and floats a little when nothing is happening. The front card tilts toward the pointer.
+const Orbit = (() => {
+  const stage = $("stage"), scrub = $("scrub"), posEl = $("oPos"), actsEl = $("oActs"), box = $("orbit");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let items = [], els = [], cs = [], frontI = -1;
+  let A = 14, R = 1000, CW = 280, loop = true, pxPer = 250;
+  // ring state (in "cards")
+  let pos = 0, vel = 0, target = 0, mode = "spring";
+  // pointer tilt on the front card, page-scroll sway
+  const tilt = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 };
+  let scrollV = 0, lastScrollY = scrollY, lastScrollT = performance.now();
+  let raf = 0, last = 0, visible = true, clock = 0, idleFor = 0;
+
+  function geometry(){
+    const w = box.clientWidth;
+    CW = Math.round(Math.max(210, Math.min(300, w * 0.64)));
+    const CH = Math.round(CW * 1.28);
+    A = w < 520 ? 34 : w < 900 ? 22 : 15;
+    R = Math.round((CW * 0.98) / (2 * Math.sin(A * Math.PI / 360)));
+    pxPer = CW * (w < 520 ? 0.75 : 0.62);
+    box.style.setProperty("--cw", CW + "px");
+    box.style.setProperty("--ch", CH + "px");
+    box.style.setProperty("--persp", (w < 520 ? 900 : 1500) + "px");
+  }
+  const wrap = d => { if (!loop) return d; const n = items.length; d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
+  const clampT = v => loop ? v : Math.max(0, Math.min(items.length - 1, v));
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  function paint(){
+    const n = items.length;
+    for (let i = 0; i < n; i++){
+      const el = els[i], c = cs[i], d = wrap(i - pos), th = d * A;
+      if (Math.abs(th) > 96){ if (el.style.visibility !== "hidden") el.style.visibility = "hidden"; continue; }
+      el.style.visibility = "visible";
+      const r = th * Math.PI / 180, x = R * Math.sin(r), z = R * Math.cos(r) - R;
+      const near = Math.max(0, 1 - Math.abs(d));
+      const float = reduce ? 0 : Math.sin(clock * 1.15 + i * 0.9) * 3.2 * (0.4 + 0.6 * Math.min(1, idleFor / 1.5));
+      const y = -near * 14 + float + Math.abs(c.a) * 0.9;
+      const fx = near * tilt.y, fy = near * tilt.x;                 // pointer tilt fades out as a card leaves the front
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(th + fx).toFixed(2)}deg) rotateX(${(c.b + fy).toFixed(2)}deg) rotateZ(${c.a.toFixed(2)}deg)`;
+      el.style.zIndex = String(1000 - Math.round(Math.abs(d) * 10));
+      el.style.setProperty("--shade", Math.min(.72, Math.abs(th) / 120).toFixed(3));
+      el.style.setProperty("--s", cl(-d / 2.5 + tilt.y / 30, -1, 1).toFixed(3));
+      el.style.setProperty("--px", cl(-vel * 9 - c.a * 1.5, -46, 46).toFixed(1) + "px");
+    }
+    const f = n ? ((Math.round(pos) % n) + n) % n : -1;
+    if (f !== frontI) setFront(f);
+  }
+  function setFront(f){
+    if (frontI >= 0 && els[frontI]) { els[frontI].classList.remove("front"); els[frontI].tabIndex = -1; }
+    frontI = f; if (f < 0) return;
+    const t = items[f], [ep, name, slug, c] = t, k = CATS[c];
+    els[f].classList.add("front"); els[f].tabIndex = 0;
+    document.documentElement.style.setProperty("--g", k.c);
+    posEl.innerHTML = `<b>${String(f + 1).padStart(2, "0")}</b> / ${String(items.length).padStart(2, "0")} · ${k.name} · Episode ${ep}`;
+    actsEl.innerHTML = `<a class="obtn" href="${BASE + slug}/">Open ${name.replace(/^The /, "the ")} ${arrow}</a>` +
+      (t[6] ? `<a class="obtn oyt" href="${t[6]}" target="_blank" rel="noopener">${ytIcon} Watch the build</a>` : "");
+    [...scrub.children].forEach((x, i) => { const dd = Math.abs(wrap(i - f)); x.className = dd === 0 ? "on" : dd <= 2 ? "near" : ""; });
+  }
+
+  function step(dt){
+    // ring
+    if (mode === "coast"){
+      vel *= Math.exp(-dt * 2.6); pos += vel * dt;
+      if (!loop && (pos < 0 || pos > items.length - 1)){ mode = "spring"; target = clampT(Math.round(pos)); }
+      else if (Math.abs(vel) < 2.4){ mode = "spring"; target = clampT(Math.round(pos + vel * 0.22)); }
+    } else if (mode === "spring"){
+      const acc = 70 * (target - pos) - 10.5 * vel;              // a touch under-damped: settles with a small overshoot
+      vel += acc * dt; pos += vel * dt;
+    }
+    // page scroll speed decays toward 0
+    scrollV *= Math.exp(-dt * 6);
+    // every card on its own spring
+    const lean = cl(-vel * 2.6, -15, 15), sway = cl(scrollV * 0.010, -9, 9);
+    for (let i = 0; i < cs.length; i++){
+      const c = cs[i];
+      c.av += ((c.k * (lean - c.a)) - 6.5 * c.av) * dt; c.a += c.av * dt;
+      c.bv += ((c.k * 0.8 * (sway - c.b)) - 6 * c.bv) * dt; c.b += c.bv * dt;
+    }
+    // front-card pointer tilt
+    tilt.vx += (120 * (tilt.tx - tilt.x) - 14 * tilt.vx) * dt; tilt.x += tilt.vx * dt;
+    tilt.vy += (120 * (tilt.ty - tilt.y) - 14 * tilt.vy) * dt; tilt.y += tilt.vy * dt;
+    const busy = mode === "drag" || Math.abs(vel) > 0.02 || Math.abs(target - pos) > 0.002 || Math.abs(scrollV) > 5;
+    idleFor = busy ? 0 : idleFor + dt;
+    clock += dt;
+  }
+  function settled(){
+    if (mode === "drag" || Math.abs(target - pos) > 0.001 || Math.abs(vel) > 0.01 || Math.abs(scrollV) > 1) return false;
+    if (Math.abs(tilt.x - tilt.tx) > 0.02 || Math.abs(tilt.y - tilt.ty) > 0.02 || Math.abs(tilt.vx) + Math.abs(tilt.vy) > 0.05) return false;
+    return cs.every(c => Math.abs(c.a) < 0.02 && Math.abs(c.av) < 0.05 && Math.abs(c.b) < 0.02 && Math.abs(c.bv) < 0.05);
+  }
+  function frame(t){
+    let dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    if (reduce){ pos = target; vel = 0; paint(); raf = 0; last = 0; return; }
+    for (let k = 0; k < 2; k++) step(dt / 2);
+    paint();
+    // keep breathing (idle float) while on screen; otherwise sleep once everything has settled
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+    else if (!settled()) raf = requestAnimationFrame(frame);
+    else { raf = 0; last = 0; }
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  function go(v){ mode = "spring"; target = clampT(Math.round(v)); kick(); }
+
+  // drag / swipe: the ring follows the finger, then coasts with its own momentum
+  let down = null, moved = false;
+  stage.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+    down = { x: e.clientX, y: e.clientY, p: pos, lx: e.clientX, lt: performance.now(), v: 0, axis: null, id: e.pointerId };
+    moved = false;
+  });
+  stage.addEventListener("pointermove", e => {
+    if (e.pointerType === "mouse" && !down && frontI >= 0){             // hover tilt on the front card
+      const r = els[frontI].getBoundingClientRect();
+      const inside = e.clientX > r.left - 40 && e.clientX < r.right + 40 && e.clientY > r.top - 40 && e.clientY < r.bottom + 40;
+      tilt.ty = inside ? cl(((e.clientX - r.left) / r.width - 0.5) * 16, -9, 9) : 0;
+      tilt.tx = inside ? cl(-((e.clientY - r.top) / r.height - 0.5) * 12, -7, 7) : 0;
+      kick();
+    }
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.x, dy = e.clientY - down.y;
+    if (!down.axis){ if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return; down.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (down.axis === "x"){ stage.setPointerCapture(e.pointerId); stage.classList.add("drag"); mode = "drag"; tilt.tx = tilt.ty = 0; } }
+    if (down.axis !== "x") return;
+    moved = true;
+    const now = performance.now(), dtp = Math.max(1, now - down.lt);
+    const inst = -((e.clientX - down.lx) / pxPer) / (dtp / 1000);          // cards per second
+    down.v = down.v * 0.6 + inst * 0.4; down.lx = e.clientX; down.lt = now;
+    let p = down.p - dx / pxPer;
+    if (!loop){ const lo = 0, hi = items.length - 1; if (p < lo) p = lo - (lo - p) * 0.35; if (p > hi) p = hi + (p - hi) * 0.35; }  // rubber band at the ends
+    vel = down.v; pos = p; target = p; kick();
+  });
+  const up = () => {
+    if (!down) return;
+    if (down.axis === "x"){
+      if (performance.now() - down.lt > 90) down.v = 0;                // held still before letting go: no fling
+      vel = cl(down.v, -28, 28); mode = Math.abs(vel) > 2.4 ? "coast" : "spring"; if (mode === "spring") target = clampT(Math.round(pos + vel * 0.22));
+      kick();
+    }
+    stage.classList.remove("drag"); down = null;
+  };
+  stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse"){ tilt.tx = tilt.ty = 0; kick(); } });
+  stage.addEventListener("click", e => {
+    const el = e.target.closest(".oc"); if (!el) return;
+    if (moved){ e.preventDefault(); moved = false; return; }
+    const i = els.indexOf(el);
+    if (i !== frontI){ e.preventDefault(); go(Math.round(pos) + wrap(i - pos)); }
+  });
+  // sideways wheel / trackpad throws the ring; vertical scroll stays with the page
+  stage.addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    vel = cl(vel + e.deltaX / pxPer * 9, -24, 24); mode = "coast"; kick();
+  }, { passive: false });
+  stage.addEventListener("keydown", e => {
+    const n = items.length, cur = Math.round(target);
+    if (e.key === "ArrowRight"){ e.preventDefault(); go(cur + 1); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Home"){ e.preventDefault(); go(cur - wrap(cur)); }
+    else if (e.key === "End" && n){ e.preventDefault(); go(cur - wrap(cur) + n - 1); }
+    else if (e.key === "Enter" && frontI >= 0){ location.href = els[frontI].href; }
+  });
+  $("oPrev").addEventListener("click", () => go(Math.round(target) - 1));
+  $("oNext").addEventListener("click", () => go(Math.round(target) + 1));
+  // scrubber: tap or drag along the strip of episodes
+  const scrubTo = e => { const r = scrub.getBoundingClientRect(), n = items.length; if (!n) return;
+    const i = cl(Math.floor((e.clientX - r.left) / r.width * n), 0, n - 1);
+    go(Math.round(target) + wrap(i - target)); };
+  let scrubbing = false;
+  scrub.addEventListener("pointerdown", e => { scrubbing = true; scrub.setPointerCapture(e.pointerId); scrubTo(e); });
+  scrub.addEventListener("pointermove", e => { if (scrubbing) scrubTo(e); });
+  scrub.addEventListener("pointerup", () => scrubbing = false);
+  // page scrolling sways the cards
+  addEventListener("scroll", () => {
+    const now = performance.now(), dt = Math.max(8, now - lastScrollT);
+    const v = (scrollY - lastScrollY) / dt * 1000; lastScrollY = scrollY; lastScrollT = now;
+    if (visible) { scrollV = scrollV * 0.5 + v * 0.5; kick(); }
+  }, { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); }).observe(box);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+
+  function set(list){
+    items = list; loop = list.length > 6; frontI = -1;
+    stage.innerHTML = list.map(t => { const [ep, name, slug, c, hook] = t, k = CATS[c];
+      return `<a class="oc" href="${BASE + slug}/" style="--k:${k.c}" tabindex="-1" draggable="false" aria-label="${name}, episode ${ep}">
+        <div class="big">${String(ep).padStart(2, "0")}</div>
+        <div class="tag">${k.name}<b>· EP${String(ep).padStart(2, "0")}</b>${ep === TOOLS[0][0] ? '<span class="new">NEW</span>' : ""}</div>
+        <h3>${name}</h3><p>${hook}</p><span class="open">Open the tool ${arrow}</span></a>`; }).join("");
+    els = [...stage.children];
+    cs = els.map((_, i) => ({ a: 0, av: 0, b: 0, bv: 0, k: 95 + ((i * 37) % 55) }));   // each card a slightly different stiffness
+    scrub.innerHTML = list.map(t => `<i style="--k:${CATS[t[3]].c}"></i>`).join("");
+    geometry();
+    const intro = !reduce && !set.done && list.length > 6;
+    set.done = true; actsEl.innerHTML = ""; posEl.textContent = "";
+    if (intro){ pos = -list.length * 0.45; vel = 0; target = 0; mode = "spring"; }      // opening spin settles on the newest tool
+    else { pos = 0; vel = 0; target = 0; mode = "spring"; }
+    paint(); kick();
+  }
+  new ResizeObserver(() => { if (items.length){ geometry(); paint(); } }).observe(box);
+  return { set };
+})();
+
+// topics
+let cat = "all", q = "";
+const counts = {}; TOOLS.forEach(t => counts[t[3]] = (counts[t[3]]||0)+1);
+$("chips").innerHTML = [`<button class="chip all" data-c="all" aria-pressed="true">All <span>${TOOLS.length}</span></button>`]
+  .concat(Object.entries(CATS).map(([k,v]) => `<button class="chip" data-c="${k}" style="--k:${v.c}" aria-pressed="false"><i></i>${v.name} <span>${counts[k]||0}</span></button>`)).join("");
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if(!b) return;
+  cat = b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false"));
+  render();
+});
+$("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function render(){
+  const words = q.split(/\s+/).filter(Boolean);
+  const list = TOOLS.filter(t => (cat==="all" || t[3]===cat) &&
+    words.every(w => (t[1]+" "+strip(t[4])+" "+t[5]+" "+CATS[t[3]].name+" ep"+t[0]+" episode "+t[0]).toLowerCase().includes(w)));
+  $("grid").innerHTML = list.map(t => {
+    const [ep,name,slug,c,hook] = t, k = CATS[c], vid = t[6];
+    return `<div class="card" style="--k:${k.c}">
+      <a class="stretch" href="${BASE+slug}/" aria-label="Open ${name}"></a>
+      <div class="big">${pad(ep)}</div>
+      <div class="tag">${k.name}<b>· EP${pad(ep)}</b>${ep===TOOLS[0][0]?'<span class="new">NEW</span>':''}</div>
+      <h3>${name}</h3><p>${hook}</p>
+      <div class="row"><span class="open">Open the tool ${arrow}</span>${vid ? `<a class="watch" href="${vid}" target="_blank" rel="noopener">${ytIcon} Watch</a>` : ""}</div></div>`;
+  }).join("");
+  $("count").textContent = list.length === TOOLS.length ? `${TOOLS.length} tools · newest first` : `${list.length} of ${TOOLS.length} tools`;
+  $("empty").hidden = !!list.length;
+  Orbit.set(list);
+}
+
+// view: Orbit (default) or Grid, remembered on this device
+(function(){
+  const grid = $("grid"), orbit = $("orbit"), bO = $("vOrbit"), bG = $("vGrid");
+  let v = reduceMotion ? "grid" : "orbit";
+  try { v = localStorage.getItem("tools-view") || v; } catch (e) {}
+  function show(x){ orbit.hidden = x !== "orbit"; grid.hidden = x === "orbit";
+    bO.setAttribute("aria-pressed", x === "orbit"); bG.setAttribute("aria-pressed", x !== "orbit");
+    try { localStorage.setItem("tools-view", x); } catch (e) {} }
+  bO.addEventListener("click", () => show("orbit")); bG.addEventListener("click", () => show("grid"));
+  show(v);
+})();
+render();
+
+// cards and panels lean toward the pointer (springy, mouse only)
+if (!reduceMotion) document.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const el = e.target.closest(".card,.stop");
+  document.querySelectorAll(".card[style*='--rx'],.stop[style*='--rx']").forEach(x => { if (x !== el){ x.style.removeProperty("--rx"); x.style.removeProperty("--ry"); } });
+  if (!el) return;
+  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  el.style.setProperty("--ry", (x * 10).toFixed(2) + "deg"); el.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+  el.style.setProperty("--s", (x * 1.6).toFixed(2));
+}, { passive: true });
+
+// count-up
+(function(){
+  const el = $("nTools"), N = TOOLS.length;
+  if (reduceMotion) { el.textContent = N; return; }
+  const t0 = performance.now(), D = 1100;
+  (function step(t){ const p = Math.min(1,(t-t0)/D); el.textContent = Math.round(N*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); })(t0);
+})();
+}
+</script>
+</body>
+</html>
